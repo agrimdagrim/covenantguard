@@ -1,0 +1,39 @@
+{
+  "_scope": "Financial and portfolio maintenance covenants: clauses that require the borrower to keep a measured value above or below a level. Borrowing-base concentration limits, advance rates, pricing grids, eligibility criteria and restricted-payment baskets are out of scope. status: stated = number written in the clause; redacted = [***]; schedule = level set in a schedule or table not in the text.",
+  "dev_autozone": {
+    "source": "AutoZone, Inc. 364-Day Credit Agreement, 3 Apr 2020 (SEC EDGAR, Exhibit 10.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/866787/000114036120008175/ex10_1.htm",
+    "covenants": [
+      {"section": "6.10", "metric": "total_leverage_ratio", "bound": "max", "status": "stated", "thresholds": [3.5], "unit": "ratio",
+       "quote": "The Borrower shall cause the ratio of Consolidated Adjusted Debt to Consolidated EBITDAR as of the last day of each fiscal quarter to be no greater than 3.50 to 1.00."},
+      {"section": "6.11", "metric": "interest_coverage_ratio", "bound": "min", "status": "stated", "thresholds": [2.5], "unit": "ratio",
+       "quote": "The Borrower shall cause the Consolidated Interest Coverage Ratio as of the last day of each fiscal quarter to be no less than 2.50 to 1.0."}
+    ]
+  },
+  "dev_starmountain": {
+    "source": "Star Mountain Lower Middle-Market Capital Corp. Loan and Servicing Agreement, conformed through 16 Sep 2022 (SEC EDGAR, Exhibit 10.1)",
+    "url": "https://sec.gov/Archives/edgar/data/1786835/000114036122034043/brhc10042059_ex10-1.htm",
+    "covenants": [
+      {"section": "5.03", "metric": "interest_coverage_ratio", "bound": "min", "status": "stated", "thresholds": [150.0], "unit": "percent",
+       "quote": "At all times, the Interest Coverage Ratio (as set forth in the latest Quarterly Servicing Report) shall not be less than 150%"},
+      {"section": "5.03", "metric": "tangible_net_worth", "bound": "min", "status": "stated", "thresholds": [25000000.0], "unit": "usd",
+       "quote": "The Borrower shall maintain a Tangible Net Worth of $25,000,000 or greater, measured as of the last day of any fiscal quarter"}
+    ]
+  },
+  "dev_curo": {
+    "source": "CURO Receivables Finance II, LLC Loan and Security Agreement, 2020 (SEC EDGAR, Exhibit 10.1; thresholds redacted in the public filing)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711291/000171129120000027/ex101curoloanandsecurityag.htm",
+    "covenants": [
+      {"section": "6.17", "metric": "cash_collection_percentage", "bound": "min", "status": "schedule", "thresholds": [], "unit": "percent",
+       "quote": "The State Licensed Installment Receivable Cash Collection Percentage shall not be less than the percentage set forth in the applicable table in Schedule 6.17(a)(i)"},
+      {"section": "6.17", "metric": "delinquency_ratio", "bound": "max", "status": "redacted", "thresholds": [], "unit": "percent",
+       "quote": "the average of the Delinquency Ratio of the Pledged Receivables for the immediately preceding three calendar months (inclusive of the calendar month then ending) shall not exceed"},
+      {"section": "6.17", "metric": "excess_spread", "bound": "min", "status": "redacted", "thresholds": [], "unit": "percent",
+       "quote": "the average of the Excess Spread for the immediately preceding three calendar months (inclusive of the calendar month then ending) shall not be less than"},
+      {"section": "6.19", "metric": "minimum_liquidity", "bound": "min", "status": "redacted", "thresholds": [], "unit": "usd",
+       "quote": "Holdings and its consolidated Subsidiaries shall maintain Liquidity of at least $[***]."},
+      {"section": "6.19", "metric": "total_leverage_ratio", "bound": "max", "status": "redacted", "thresholds": [], "unit": "ratio",
+       "quote": "Holdings shall maintain a Consolidated Total Leverage Ratio of no more than [***]."}
+    ]
+  }
+}

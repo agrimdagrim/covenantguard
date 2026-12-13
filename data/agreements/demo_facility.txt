@@ -1,0 +1,39 @@
+CREDIT AND SECURITY AGREEMENT
+
+dated as of March 3, 2023
+
+among
+
+Summit Credit Funding II LLC, as Borrower,
+
+THE LENDERS PARTY HERETO
+
+and
+
+Coastal Capital Partners LLC, as Administrative Agent
+
+ARTICLE VII
+NEGATIVE AND FINANCIAL COVENANTS
+
+Section 7.01 Indebtedness. The Borrower shall not incur Indebtedness in excess of $5,000,000 in the aggregate, other than Permitted Indebtedness.
+
+Section 7.02 Advance Rate. The Advance Rate shall be 85.0% of the Eligible Pool Balance.
+
+Section 7.03 Obligor Concentration. The Borrower shall not permit the aggregate Outstanding Balance of Receivables owing by any single Obligor and its Affiliates, at any time, to exceed eight percent (8.0%) of the aggregate Outstanding Balance of all Receivables.
+
+Section 7.04 Minimum Interest Coverage. The Borrower shall maintain an Interest Coverage Ratio, as of the end of each Fiscal Quarter, of not less than 2.00 to 1.00.
+
+Section 7.05 Liquidity. The Borrower shall not permit Unrestricted Cash, at any time, to be less than $5,000,000.
+
+Section 7.06 Restricted Payments. The Borrower may make Restricted Payments in an aggregate amount not to exceed 30.0% of Consolidated Net Income for such fiscal year.
+
+Section 7.07 Total Leverage Ratio. The Borrower shall not permit the Total Leverage Ratio, as of the last day of any fiscal quarter, to exceed 3.50 to 1.0.
+
+Section 7.08 Maximum Delinquencies. The Delinquency Ratio, as of the last day of any calendar month, shall not be greater than six percent (6.0%).
+
+Section 7.09 Industry Concentration. The Borrower shall not permit the aggregate Outstanding Balance of Receivables owing by Obligors in any single Industry, at all times, to exceed twenty-five percent (25.0%) of the aggregate Outstanding Balance of all Receivables.
+
+ARTICLE VIII
+EVENTS OF DEFAULT
+
+[Remainder of agreement omitted.]

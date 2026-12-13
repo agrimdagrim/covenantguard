@@ -1,0 +1,28 @@
+display_information:
+  name: CovenantGuard
+  description: Covenant alerts and sourced answers about your loan book
+features:
+  bot_user:
+    display_name: CovenantGuard
+    always_online: true
+  slash_commands:
+    - command: /loanbook
+      description: Ask a question about the loan book
+      usage_hint: top 5 obligors in Construction
+    - command: /covenants
+      description: Covenant test results with citations
+    - command: /bbase
+      description: Draft borrowing base
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - chat:write
+      - commands
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+  interactivity:
+    is_enabled: true
+  socket_mode_enabled: true

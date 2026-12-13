@@ -1,0 +1,85 @@
+{
+  "split": "dev",
+  "summary": {
+    "agreements": 3,
+    "covenants": 9,
+    "recall": 1.0,
+    "precision": 1.0,
+    "fully_correct": 9,
+    "fully_correct_rate": 1.0,
+    "stated_thresholds": 4,
+    "stated_thresholds_correct": 4,
+    "invented_numbers": 0
+  },
+  "per_doc": {
+    "dev_autozone": [
+      {
+        "section": "6.10",
+        "metric": "total_leverage_ratio",
+        "gold": "max stated [3.5] ratio",
+        "pred": "max stated [3.5] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "6.11",
+        "metric": "interest_coverage_ratio",
+        "gold": "min stated [2.5] ratio",
+        "pred": "min stated [2.5] ratio",
+        "result": "OK"
+      }
+    ],
+    "dev_starmountain": [
+      {
+        "section": "5.03",
+        "metric": "interest_coverage_ratio",
+        "gold": "min stated [150.0] percent",
+        "pred": "min stated [150.0] percent",
+        "result": "OK"
+      },
+      {
+        "section": "5.03",
+        "metric": "tangible_net_worth",
+        "gold": "min stated [25000000.0] usd",
+        "pred": "min stated [25000000.0] usd",
+        "result": "OK"
+      }
+    ],
+    "dev_curo": [
+      {
+        "section": "6.17",
+        "metric": "cash_collection_percentage",
+        "gold": "min schedule [] percent",
+        "pred": "min schedule [] percent",
+        "result": "OK"
+      },
+      {
+        "section": "6.17",
+        "metric": "delinquency_ratio",
+        "gold": "max redacted [] percent",
+        "pred": "max redacted [] percent",
+        "result": "OK"
+      },
+      {
+        "section": "6.17",
+        "metric": "excess_spread",
+        "gold": "min redacted [] percent",
+        "pred": "min redacted [] percent",
+        "result": "OK"
+      },
+      {
+        "section": "6.19",
+        "metric": "minimum_liquidity",
+        "gold": "min redacted [] usd",
+        "pred": "min redacted [] usd",
+        "result": "OK"
+      },
+      {
+        "section": "6.19",
+        "metric": "total_leverage_ratio",
+        "gold": "max redacted [] ratio",
+        "pred": "max redacted [] ratio",
+        "result": "OK"
+      }
+    ]
+  }
+}

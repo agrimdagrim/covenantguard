@@ -1,0 +1,189 @@
+# Each case: gold SQL + three phrasings.
+# dev: used while building the parser. heldout: first unseen set (its failures were then used to
+# improve the parser, so it is no longer unseen). fresh: written before those fixes, scored once.
+- id: total_balance
+  kind: number
+  gold: SELECT sum(current_balance) FROM pool
+  dev: What is the total outstanding balance?
+  heldout: What's the aggregate outstanding across the whole book?
+  fresh: How big is the loan book right now, in dollars?
+- id: loan_count
+  kind: number
+  gold: SELECT count(*) FROM pool
+  dev: How many loans are in the pool?
+  heldout: Give me the number of receivables in the portfolio.
+  fresh: Total number of active receivables?
+- id: count_60dpd
+  kind: number
+  gold: SELECT count(*) FROM pool WHERE days_past_due > 60
+  dev: How many loans are more than 60 days past due?
+  heldout: Count of receivables over 60 days late?
+  fresh: How many receivables are past due by more than 60 days?
+- id: bal_30dpd
+  kind: number
+  gold: SELECT sum(current_balance) FROM pool WHERE days_past_due > 30
+  dev: What is the balance of loans more than 30 days past due?
+  heldout: How much exposure is sitting in receivables above 30 dpd?
+  fresh: Dollar amount of receivables more than 30 days delinquent?
+- id: delinq_rate
+  kind: number
+  gold: SELECT 100.0 * sum(CASE WHEN days_past_due > 30 THEN current_balance ELSE 0 END) / sum(current_balance) FROM pool
+  dev: What is the delinquency rate?
+  heldout: What share of the pool by balance is delinquent?
+  fresh: Portfolio delinquency ratio?
+- id: delinq_rate_tx
+  kind: number
+  gold: SELECT 100.0 * sum(CASE WHEN days_past_due > 30 THEN current_balance ELSE 0 END) / sum(current_balance) FROM pool WHERE state = 'TX'
+  dev: Delinquency rate in TX
+  heldout: For Texas-based obligors (TX), what percentage of balance is past due over 30 days?
+  fresh: What's the delinquency ratio for obligors in TX?
+- id: delinq_rate_health
+  kind: number
+  gold: SELECT 100.0 * sum(CASE WHEN days_past_due > 30 THEN current_balance ELSE 0 END) / sum(current_balance) FROM pool WHERE industry = 'Healthcare Services'
+  dev: What is the delinquency rate for Healthcare Services?
+  heldout: How delinquent is the healthcare book, as a ratio of balance?
+  fresh: Delinquency percentage among Healthcare Services obligors?
+- id: delinq_rate_60
+  kind: number
+  gold: SELECT 100.0 * sum(CASE WHEN days_past_due > 60 THEN current_balance ELSE 0 END) / sum(current_balance) FROM pool
+  dev: What is the 60+ day delinquency rate?
+  heldout: Delinquency ratio using a 60 dpd cutoff?
+  fresh: What fraction of balance is more than 60 days past due, as a percent?
+- id: top5_obligors
+  kind: list
+  k: 5
+  gold: SELECT obligor FROM pool GROUP BY obligor ORDER BY sum(current_balance) DESC LIMIT 5
+  dev: Top 5 obligors
+  heldout: Which five borrowers do we have the most money out to?
+  fresh: List our 5 largest obligors by balance.
+- id: top3_construction
+  kind: list
+  k: 3
+  gold: SELECT obligor FROM pool WHERE industry = 'Construction' GROUP BY obligor ORDER BY sum(current_balance) DESC LIMIT 3
+  dev: Top 3 obligors in Construction
+  heldout: Name the three largest construction exposures by obligor.
+  fresh: Biggest 3 obligors within the Construction industry?
+- id: exp_construction
+  kind: number
+  gold: SELECT sum(current_balance) FROM pool WHERE industry = 'Construction'
+  dev: Exposure to Construction
+  heldout: How much do construction companies owe us in total?
+  fresh: Total balance owed by Construction obligors?
+- id: exp_hosp_ca
+  kind: number
+  gold: SELECT sum(current_balance) FROM pool WHERE industry = 'Hospitality' AND state = 'CA'
+  dev: What is the balance of Hospitality loans in CA?
+  heldout: Outstanding to hospitality obligors located in CA?
+  fresh: Hospitality exposure for obligors in CA?
+- id: share_health
+  kind: number
+  gold: SELECT 100.0 * (SELECT sum(current_balance) FROM pool WHERE industry = 'Healthcare Services') / (SELECT sum(current_balance) FROM pool)
+  dev: What share of the pool is Healthcare Services?
+  heldout: Healthcare Services as a percentage of the book?
+  fresh: Percent of the pool in the Healthcare Services industry?
+- id: share_tx
+  kind: number
+  gold: SELECT 100.0 * (SELECT sum(current_balance) FROM pool WHERE state = 'TX') / (SELECT sum(current_balance) FROM pool)
+  dev: What percentage of the pool is in TX?
+  heldout: How concentrated are we in TX? Give the % of the pool.
+  fresh: Share of pool balance from obligors located in TX?
+- id: wa_rate
+  kind: number
+  gold: SELECT 100.0 * sum(interest_rate * current_balance) / sum(current_balance) FROM pool
+  dev: What is the weighted average interest rate?
+  heldout: What's our WAC?
+  fresh: Average interest rate weighted by balance?
+- id: wa_rate_tech
+  kind: number
+  gold: SELECT 100.0 * sum(interest_rate * current_balance) / sum(current_balance) FROM pool WHERE industry = 'Technology'
+  dev: Weighted average rate for Technology loans
+  heldout: Balance-weighted coupon on the tech book?
+  fresh: What is the weighted average coupon for Technology obligors?
+- id: avg_bal_ca
+  kind: number
+  gold: SELECT avg(current_balance) FROM pool WHERE state = 'CA'
+  dev: Average loan size in CA
+  heldout: Mean outstanding balance for receivables based in CA?
+  fresh: Average balance of a CA receivable?
+- id: count_default
+  kind: number
+  gold: SELECT count(*) FROM pool WHERE status = 'Defaulted'
+  dev: How many loans are in default?
+  heldout: Number of defaulted receivables?
+  fresh: How many receivables have defaulted?
+- id: bal_default
+  kind: number
+  gold: SELECT sum(current_balance) FROM pool WHERE status = 'Defaulted'
+  dev: What is the balance of defaulted loans?
+  heldout: How much is outstanding on receivables that have defaulted?
+  fresh: Total defaulted balance?
+- id: mat_6m
+  kind: number
+  gold: SELECT count(*) FROM pool WHERE maturity_date <= DATE '2026-11-30' + INTERVAL 6 MONTH
+  dev: How many loans are maturing in the next 6 months?
+  heldout: Count of receivables that mature within six months.
+  fresh: Number of loans that mature within the next 6 months?
+- id: mat_12m_tx
+  kind: number
+  gold: SELECT count(*) FROM pool WHERE state = 'TX' AND maturity_date <= DATE '2026-11-30' + INTERVAL 12 MONTH
+  dev: How many loans in TX are maturing within 12 months?
+  heldout: TX receivables running off over the next twelve months - how many?
+  fresh: How many TX loans mature in the next 12 months?
+- id: largest_loan
+  kind: list
+  k: 1
+  gold: SELECT loan_id FROM pool ORDER BY current_balance DESC LIMIT 1
+  dev: Largest loan
+  heldout: Which single receivable has the biggest balance?
+  fresh: What is the largest receivable by balance?
+- id: top3_loans
+  kind: list
+  k: 3
+  gold: SELECT loan_id FROM pool ORDER BY current_balance DESC LIMIT 3
+  dev: Top 3 loans
+  heldout: Show the three biggest receivables.
+  fresh: Top three receivables by outstanding balance?
+- id: by_industry
+  kind: list
+  k: 5
+  gold: SELECT industry FROM pool GROUP BY industry ORDER BY sum(current_balance) DESC
+  dev: Balance by industry
+  heldout: Break the book down across industries.
+  fresh: Show balance split by industry.
+- id: by_state
+  kind: list
+  k: 5
+  gold: SELECT state FROM pool GROUP BY state ORDER BY sum(current_balance) DESC
+  dev: Breakdown by state
+  heldout: Which states hold the most balance? Rank them.
+  fresh: Rank states by outstanding balance.
+- id: silverline
+  kind: number
+  gold: SELECT sum(current_balance) FROM pool WHERE obligor = 'Silverline Builders Holdings'
+  dev: How much does Silverline Builders Holdings owe?
+  heldout: Total exposure to Silverline Builders?
+  fresh: Outstanding balance for Silverline Builders Holdings?
+- id: fl_30dpd
+  kind: number
+  gold: SELECT count(*) FROM pool WHERE state = 'FL' AND days_past_due >= 30
+  dev: How many receivables from FL-based obligors are 30+ days past due?
+  heldout: In FL, how many accounts are at least 30 days delinquent?
+  fresh: Number of FL loans 30 or more days past due?
+- id: count_ny
+  kind: number
+  gold: SELECT count(*) FROM pool WHERE state = 'NY'
+  dev: How many loans are in NY?
+  heldout: Number of receivables we hold from NY obligors?
+  fresh: Receivable count for obligors in NY?
+- id: bal_ga
+  kind: number
+  gold: SELECT sum(current_balance) FROM pool WHERE state = 'GA'
+  dev: What is the outstanding balance in GA?
+  heldout: GA exposure in dollars?
+  fresh: Total balance from obligors in GA?
+- id: count_edu
+  kind: number
+  gold: SELECT count(*) FROM pool WHERE industry = 'Education'
+  dev: How many Education loans are there?
+  heldout: How many receivables are owed by education businesses?
+  fresh: Number of Education industry receivables?

@@ -1,0 +1,154 @@
+{
+  "split": "heldout",
+  "summary": {
+    "agreements": 6,
+    "covenants": 18,
+    "recall": 1.0,
+    "precision": 1.0,
+    "fully_correct": 18,
+    "fully_correct_rate": 1.0,
+    "stated_thresholds": 18,
+    "stated_thresholds_correct": 18,
+    "invented_numbers": 0
+  },
+  "per_doc": {
+    "ho_ares": [
+      {
+        "section": "6.07",
+        "metric": "minimum_equity",
+        "gold": "min stated [5250000000.0] usd",
+        "pred": "min stated [5250000000.0] usd",
+        "result": "OK"
+      },
+      {
+        "section": "6.07",
+        "metric": "asset_coverage_ratio",
+        "gold": "min stated [1.5] ratio",
+        "pred": "min stated [1.5] ratio",
+        "result": "OK"
+      }
+    ],
+    "ho_franklinbsp": [
+      {
+        "section": "6.07",
+        "metric": "minimum_equity",
+        "gold": "min stated [975000000.0] usd",
+        "pred": "min stated [975000000.0] usd",
+        "result": "OK"
+      },
+      {
+        "section": "6.07",
+        "metric": "asset_coverage_ratio",
+        "gold": "min stated [2.0, 1.5] ratio",
+        "pred": "min stated [1.5, 2.0] ratio",
+        "result": "OK"
+      }
+    ],
+    "ho_ingles": [
+      {
+        "section": "7.10",
+        "metric": "fixed_charge_coverage_ratio",
+        "gold": "min stated [1.2] ratio",
+        "pred": "min stated [1.2] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "7.10",
+        "metric": "total_leverage_ratio",
+        "gold": "max stated [5.25] ratio",
+        "pred": "max stated [5.25] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "7.10",
+        "metric": "minimum_equity",
+        "gold": "min stated [675700000.0] usd",
+        "pred": "min stated [675700000.0] usd",
+        "result": "OK"
+      }
+    ],
+    "ho_meetgroup": [
+      {
+        "section": "7.11",
+        "metric": "total_leverage_ratio",
+        "gold": "max stated [2.5, 2.25] ratio",
+        "pred": "max stated [2.5, 2.25] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "7.11",
+        "metric": "fixed_charge_coverage_ratio",
+        "gold": "min stated [1.25] ratio",
+        "pred": "min stated [1.25] ratio",
+        "result": "OK"
+      }
+    ],
+    "ho_briley": [
+      {
+        "section": "6.13.1",
+        "metric": "senior_leverage_ratio",
+        "gold": "max stated [3.0] ratio",
+        "pred": "max stated [3.0] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "6.13.2",
+        "metric": "total_leverage_ratio",
+        "gold": "max stated [8.0, 7.0] ratio",
+        "pred": "max stated [8.0, 7.0] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "6.13.3",
+        "metric": "interest_coverage_ratio",
+        "gold": "min stated [1.45, 1.35, 1.25] ratio",
+        "pred": "min stated [1.25, 1.35, 1.45] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "6.13.4",
+        "metric": "minimum_liquidity",
+        "gold": "min stated [100000000.0] usd",
+        "pred": "min stated [100000000.0] usd",
+        "result": "OK"
+      },
+      {
+        "section": "6.13.5",
+        "metric": "loan_to_value",
+        "gold": "max stated [35.0] percent",
+        "pred": "max stated [35.0] percent",
+        "result": "OK"
+      },
+      {
+        "section": "6.13.6",
+        "metric": "loan_to_value",
+        "gold": "max stated [55.0] percent",
+        "pred": "max stated [55.0] percent",
+        "result": "OK"
+      }
+    ],
+    "ho_afcgamma": [
+      {
+        "section": "8",
+        "metric": "debt_service_coverage_ratio",
+        "gold": "min stated [1.5] ratio",
+        "pred": "min stated [1.5] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "8",
+        "metric": "minimum_liquidity",
+        "gold": "min stated [5000000.0] usd",
+        "pred": "min stated [5000000.0] usd",
+        "result": "OK"
+      },
+      {
+        "section": "8",
+        "metric": "secured_debt_to_assets",
+        "gold": "max stated [25.0] percent",
+        "pred": "max stated [25.0] percent",
+        "result": "OK"
+      }
+    ]
+  }
+}

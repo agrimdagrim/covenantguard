@@ -1,0 +1,243 @@
+{
+  "_scope": "Same scope as labels_dev.json. These six agreements were labelled after covenantguard/extract_real.py was frozen (see FROZEN_extract_real.sha256). thresholds lists every level written in the clause or its table (step-downs, conditional levels).",
+  "ho_ares": {
+    "source": "Ares Capital Corporation, Fourteenth Amended and Restated Senior Secured Credit Agreement, 19 Apr 2023 (SEC EDGAR)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775023000021/arcc-jpmfacility14thamendm.htm",
+    "covenants": [
+      {
+        "section": "6.07",
+        "metric": "minimum_equity",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          5250000000.0
+        ],
+        "unit": "usd",
+        "quote": "The Borrower will not permit Shareholders’ Equity at the last day of any fiscal quarter of the Borrower to be less than $5,250,000,000 plus 25% of the net proceeds"
+      },
+      {
+        "section": "6.07",
+        "metric": "asset_coverage_ratio",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          1.5
+        ],
+        "unit": "ratio",
+        "quote": "The Borrower will not permit the Asset Coverage Ratio to be less than 1.50 to 1 at any time."
+      }
+    ]
+  },
+  "ho_franklinbsp": {
+    "source": "Franklin BSP Lending Corporation, Senior Secured Credit Agreement, 10 Jun 2022 (SEC EDGAR, Exhibit 10.4)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1490927/000149092722000013/exhibit104.htm",
+    "covenants": [
+      {
+        "section": "6.07",
+        "metric": "minimum_equity",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          975000000.0
+        ],
+        "unit": "usd",
+        "quote": "The Borrower will not permit Shareholders’ Equity at the last day of any fiscal quarter of the Borrower to be less than $975,000,000 plus 50% of the net proceeds"
+      },
+      {
+        "section": "6.07",
+        "metric": "asset_coverage_ratio",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          2.0,
+          1.5
+        ],
+        "unit": "ratio",
+        "quote": "The Borrower will not permit the Asset Coverage Ratio to be less than 2.00 to 1.00 at any time"
+      }
+    ]
+  },
+  "ho_ingles": {
+    "source": "Ingles Markets, Incorporated, Credit Agreement, 17 Jun 2021 (SEC EDGAR, Exhibit 10.1)",
+    "url": "https://sec.gov/Archives/edgar/data/50493/000115752321000810/a52447238ex10_1.htm",
+    "covenants": [
+      {
+        "section": "7.10",
+        "metric": "fixed_charge_coverage_ratio",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          1.2
+        ],
+        "unit": "ratio",
+        "quote": "in accordance with Article VII, as the case may be, to be less than 1.20 to 1.00"
+      },
+      {
+        "section": "7.10",
+        "metric": "total_leverage_ratio",
+        "bound": "max",
+        "status": "stated",
+        "thresholds": [
+          5.25
+        ],
+        "unit": "ratio",
+        "quote": "in accordance with Article VII, as the case may be, to be greater than 5.25 to 1.00"
+      },
+      {
+        "section": "7.10",
+        "metric": "minimum_equity",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          675700000.0
+        ],
+        "unit": "usd",
+        "quote": "Permit Consolidated Net Worth at any time to be less than (i) $675,700,000, plus (ii) an amount equal to 50% of the Consolidated Net Income"
+      }
+    ]
+  },
+  "ho_meetgroup": {
+    "source": "The Meet Group, Inc., Credit Agreement, 29 Aug 2019 (SEC EDGAR, Exhibit 10.1)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1078099/000107809919000099/exhibit101-themeetgroupxcr.htm",
+    "covenants": [
+      {
+        "section": "7.11",
+        "metric": "total_leverage_ratio",
+        "bound": "max",
+        "status": "stated",
+        "thresholds": [
+          2.5,
+          2.25
+        ],
+        "unit": "ratio",
+        "quote": "Permit the Consolidated Total Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Company to be greater than 2.25 to 1.0"
+      },
+      {
+        "section": "7.11",
+        "metric": "fixed_charge_coverage_ratio",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          1.25
+        ],
+        "unit": "ratio",
+        "quote": "Permit the Consolidated Fixed Charge Coverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Company to be less than 1.25 to 1.0."
+      }
+    ]
+  },
+  "ho_briley": {
+    "source": "B. Riley Financial, Inc., Amendment No. 3 to Credit Agreement (with conformed credit agreement), 24 May 2024 (SEC EDGAR, Exhibit 10.3)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1464790/000162828025001398/exhibit103-amendmentno3ton.htm",
+    "covenants": [
+      {
+        "section": "6.13.1",
+        "metric": "senior_leverage_ratio",
+        "bound": "max",
+        "status": "stated",
+        "thresholds": [
+          3.0
+        ],
+        "unit": "ratio",
+        "quote": "permit the Senior Secured Net Leverage Ratio on the last day of any Test Period to exceed 3.00:1.00."
+      },
+      {
+        "section": "6.13.2",
+        "metric": "total_leverage_ratio",
+        "bound": "max",
+        "status": "stated",
+        "thresholds": [
+          8.0,
+          7.0
+        ],
+        "unit": "ratio",
+        "quote": "permit the Total Net Leverage Ratio on the last day of any Test Period to exceed the ratio set forth below opposite the last day of such Test Period:"
+      },
+      {
+        "section": "6.13.3",
+        "metric": "interest_coverage_ratio",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          1.45,
+          1.35,
+          1.25
+        ],
+        "unit": "ratio",
+        "quote": "permit the Interest Coverage Ratio on the last day of any Test Period to be less than the ratio set forth below opposite the last day of such Test Period:"
+      },
+      {
+        "section": "6.13.4",
+        "metric": "minimum_liquidity",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          100000000.0
+        ],
+        "unit": "usd",
+        "quote": "Permit Liquidity to be less than $100,000,000 at any time."
+      },
+      {
+        "section": "6.13.5",
+        "metric": "loan_to_value",
+        "bound": "max",
+        "status": "stated",
+        "thresholds": [
+          35.0
+        ],
+        "unit": "percent",
+        "quote": "Permit the aggregate principal amount of the Loans to be greater than 35% of the Net Asset Value for the Borrower"
+      },
+      {
+        "section": "6.13.6",
+        "metric": "loan_to_value",
+        "bound": "max",
+        "status": "stated",
+        "thresholds": [
+          55.0
+        ],
+        "unit": "percent",
+        "quote": "Permit the aggregate principal amount of the Loans to be greater than 55% of the Adjusted Secured Asset Portfolio Value"
+      }
+    ]
+  },
+  "ho_afcgamma": {
+    "source": "AFC Gamma, Inc., Loan and Security Agreement, 2022 (SEC EDGAR, Exhibit 10.7)",
+    "url": "https://sec.gov/Archives/edgar/data/1822523/000182912622009280/afcg_ex10-7.htm",
+    "covenants": [
+      {
+        "section": "8",
+        "metric": "debt_service_coverage_ratio",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          1.5
+        ],
+        "unit": "ratio",
+        "quote": "Have a Debt Service Coverage Ratio, measured on a quarter-end basis, of at least 1.50 to 1.00."
+      },
+      {
+        "section": "8",
+        "metric": "minimum_liquidity",
+        "bound": "min",
+        "status": "stated",
+        "thresholds": [
+          5000000.0
+        ],
+        "unit": "usd",
+        "quote": "Maintain, at all times, Availability plus Qualified Cash of not less than $5,000,000 measured on a quarter-end basis."
+      },
+      {
+        "section": "8",
+        "metric": "secured_debt_to_assets",
+        "bound": "max",
+        "status": "stated",
+        "thresholds": [
+          25.0
+        ],
+        "unit": "percent",
+        "quote": "shall not be greater than 25% of the Borrower’s and Borrower’s Subsidiaries’ consolidated total assets"
+      }
+    ]
+  },
+  "_label_corrections": "ho_ingles 7.10(c) Consolidated Net Worth was missing from the original labels (it continues past a page break). It was added after the v2 extractor reported it. The frozen v1 extractor missed it, so v1's held-out score is reported against the corrected 18 labels."
+}

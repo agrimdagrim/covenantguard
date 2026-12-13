@@ -1,0 +1,157 @@
+{
+  "split": "heldout",
+  "summary": {
+    "agreements": 6,
+    "covenants": 18,
+    "found": 6,
+    "recall": 0.3333333333333333,
+    "precision": 0.6666666666666666,
+    "fully_correct": 6,
+    "spurious": 3,
+    "invented_numbers": 0,
+    "note": "Frozen v1 extractor (sha256 in FROZEN_extract_real.sha256), scored once on agreements labelled after freezing. Re-stated against the corrected 18 labels: v1 also missed Ingles 7.10(c), which was added to the labels later."
+  },
+  "per_doc": {
+    "ho_ares": [
+      {
+        "section": "6.07",
+        "metric": "minimum_equity",
+        "gold": "min stated [5250000000.0] usd",
+        "pred": "min stated [5250000000.0] usd",
+        "result": "OK"
+      },
+      {
+        "section": "6.07",
+        "metric": "asset_coverage_ratio",
+        "gold": "min stated [1.5] ratio",
+        "pred": "min stated [1.5] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "5.13",
+        "metric": "asset_coverage_ratio",
+        "pred": "min stated [1.75, 2.0] ratio",
+        "result": "SPURIOUS",
+        "quote": "(a) if, as of such date, the Relevant Asset Coverage Ratio is (i) greater than or equal to 2.00:1:00, the Advance Rate a"
+      }
+    ],
+    "ho_franklinbsp": [
+      {
+        "section": "6.07",
+        "metric": "minimum_equity",
+        "gold": "min stated [975000000.0] usd",
+        "pred": "min stated [975000000.0] usd",
+        "result": "OK"
+      },
+      {
+        "section": "6.07",
+        "metric": "asset_coverage_ratio",
+        "gold": "min stated [2.0, 1.5] ratio",
+        "pred": "min stated [1.5, 2.0] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "5.13",
+        "metric": "asset_coverage_ratio",
+        "pred": "min stated [1.75, 2.0] ratio",
+        "result": "SPURIOUS",
+        "quote": "(a) if, as of such date, the Relevant Asset Coverage Ratio is (i) greater than or equal to 2.00:1:00, the Advance Rate a"
+      }
+    ],
+    "ho_ingles": [
+      {
+        "section": "7.10",
+        "metric": "fixed_charge_coverage_ratio",
+        "gold": "min stated [1.2] ratio",
+        "result": "MISSED"
+      },
+      {
+        "section": "7.10",
+        "metric": "total_leverage_ratio",
+        "gold": "max stated [5.25] ratio",
+        "result": "MISSED"
+      }
+    ],
+    "ho_meetgroup": [
+      {
+        "section": "7.11",
+        "metric": "total_leverage_ratio",
+        "gold": "max stated [2.5, 2.25] ratio",
+        "pred": "max stated [2.5, 2.25] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "7.11",
+        "metric": "fixed_charge_coverage_ratio",
+        "gold": "min stated [1.25] ratio",
+        "pred": "min stated [1.25] ratio",
+        "result": "OK"
+      },
+      {
+        "section": "7.08",
+        "metric": "minimum_liquidity",
+        "pred": "max stated [30000000.0, 15000000.0] usd",
+        "result": "SPURIOUS",
+        "quote": "(iii) the Company may make any Restricted Payment; provided, that, (A) no Default has occurred and is continuing or woul"
+      }
+    ],
+    "ho_briley": [
+      {
+        "section": "6.13",
+        "metric": "senior_leverage_ratio",
+        "gold": "max stated [3.0] ratio",
+        "result": "MISSED"
+      },
+      {
+        "section": "6.13",
+        "metric": "total_leverage_ratio",
+        "gold": "max stated [8.0, 7.0] ratio",
+        "result": "MISSED"
+      },
+      {
+        "section": "6.13",
+        "metric": "interest_coverage_ratio",
+        "gold": "min stated [1.45, 1.35, 1.25] ratio",
+        "result": "MISSED"
+      },
+      {
+        "section": "6.13",
+        "metric": "minimum_liquidity",
+        "gold": "min stated [100000000.0] usd",
+        "result": "MISSED"
+      },
+      {
+        "section": "6.13",
+        "metric": "loan_to_value_nav",
+        "gold": "max stated [35.0] percent",
+        "result": "MISSED"
+      },
+      {
+        "section": "6.13",
+        "metric": "loan_to_value_portfolio",
+        "gold": "max stated [55.0] percent",
+        "result": "MISSED"
+      }
+    ],
+    "ho_afcgamma": [
+      {
+        "section": "8",
+        "metric": "debt_service_coverage_ratio",
+        "gold": "min stated [1.5] ratio",
+        "result": "MISSED"
+      },
+      {
+        "section": "8",
+        "metric": "minimum_liquidity",
+        "gold": "min stated [5000000.0] usd",
+        "result": "MISSED"
+      },
+      {
+        "section": "8",
+        "metric": "secured_debt_to_assets",
+        "gold": "max stated [25.0] percent",
+        "result": "MISSED"
+      }
+    ]
+  }
+}

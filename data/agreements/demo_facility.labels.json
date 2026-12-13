@@ -1,0 +1,50 @@
+[
+  {
+    "metric": "obligor_concentration",
+    "bound": "max",
+    "threshold": 8.0,
+    "unit": "percent",
+    "frequency": "continuous",
+    "section": "7.03"
+  },
+  {
+    "metric": "interest_coverage_ratio",
+    "bound": "min",
+    "threshold": 2.0,
+    "unit": "ratio",
+    "frequency": "quarterly",
+    "section": "7.04"
+  },
+  {
+    "metric": "minimum_liquidity",
+    "bound": "min",
+    "threshold": 5000000,
+    "unit": "usd",
+    "frequency": "continuous",
+    "section": "7.05"
+  },
+  {
+    "metric": "total_leverage_ratio",
+    "bound": "max",
+    "threshold": 3.5,
+    "unit": "ratio",
+    "frequency": "quarterly",
+    "section": "7.07"
+  },
+  {
+    "metric": "delinquency_ratio",
+    "bound": "max",
+    "threshold": 6.0,
+    "unit": "percent",
+    "frequency": "monthly",
+    "section": "7.08"
+  },
+  {
+    "metric": "industry_concentration",
+    "bound": "max",
+    "threshold": 25.0,
+    "unit": "percent",
+    "frequency": "continuous",
+    "section": "7.09"
+  }
+]

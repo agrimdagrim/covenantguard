@@ -1,0 +1,943 @@
+{
+  "backends": {
+    "extractor": "rules",
+    "qa": "rules"
+  },
+  "extraction": [
+    {
+      "family": "dev",
+      "agreements": 60,
+      "gold_covenants": 275,
+      "predicted": 275,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_match": 1.0,
+      "field_accuracy": {
+        "bound": 1.0,
+        "threshold": 1.0,
+        "unit": 1.0,
+        "frequency": 1.0,
+        "section": 1.0
+      },
+      "ms_per_agreement": 0.4448929000005819,
+      "failures": []
+    },
+    {
+      "family": "heldout",
+      "agreements": 60,
+      "gold_covenants": 261,
+      "predicted": 261,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_match": 1.0,
+      "field_accuracy": {
+        "bound": 1.0,
+        "threshold": 1.0,
+        "unit": 1.0,
+        "frequency": 1.0,
+        "section": 1.0
+      },
+      "ms_per_agreement": 0.39077065000014954,
+      "failures": []
+    }
+  ],
+  "qa": {
+    "dev": {
+      "questions": 30,
+      "correct": 30,
+      "accuracy": 1.0,
+      "cases": [
+        {
+          "id": "total_balance",
+          "question": "What is the total outstanding balance?",
+          "ok": true,
+          "got": 148932472.13,
+          "gold": 148932472.13
+        },
+        {
+          "id": "loan_count",
+          "question": "How many loans are in the pool?",
+          "ok": true,
+          "got": 1604.0,
+          "gold": 1604.0
+        },
+        {
+          "id": "count_60dpd",
+          "question": "How many loans are more than 60 days past due?",
+          "ok": true,
+          "got": 51.0,
+          "gold": 51.0
+        },
+        {
+          "id": "bal_30dpd",
+          "question": "What is the balance of loans more than 30 days past due?",
+          "ok": true,
+          "got": 8633843.58,
+          "gold": 8633843.58
+        },
+        {
+          "id": "delinq_rate",
+          "question": "What is the delinquency rate?",
+          "ok": true,
+          "got": 5.8,
+          "gold": 5.7972
+        },
+        {
+          "id": "delinq_rate_tx",
+          "question": "Delinquency rate in TX",
+          "ok": true,
+          "got": 4.75,
+          "gold": 4.7539
+        },
+        {
+          "id": "delinq_rate_health",
+          "question": "What is the delinquency rate for Healthcare Services?",
+          "ok": true,
+          "got": 8.4,
+          "gold": 8.3989
+        },
+        {
+          "id": "delinq_rate_60",
+          "question": "What is the 60+ day delinquency rate?",
+          "ok": true,
+          "got": 2.9,
+          "gold": 2.9024
+        },
+        {
+          "id": "top5_obligors",
+          "question": "Top 5 obligors",
+          "ok": true,
+          "got": [
+            "Silverline Builders Holdings",
+            "Cedar Medical Holdings",
+            "Granite Foods Co.",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ],
+          "gold": [
+            "Silverline Builders Holdings",
+            "Cedar Medical Holdings",
+            "Granite Foods Co.",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ]
+        },
+        {
+          "id": "top3_construction",
+          "question": "Top 3 obligors in Construction",
+          "ok": true,
+          "got": [
+            "Silverline Builders Holdings",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ],
+          "gold": [
+            "Silverline Builders Holdings",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ]
+        },
+        {
+          "id": "exp_construction",
+          "question": "Exposure to Construction",
+          "ok": true,
+          "got": 25340212.16,
+          "gold": 25340212.16
+        },
+        {
+          "id": "exp_hosp_ca",
+          "question": "What is the balance of Hospitality loans in CA?",
+          "ok": true,
+          "got": 947214.14,
+          "gold": 947214.14
+        },
+        {
+          "id": "share_health",
+          "question": "What share of the pool is Healthcare Services?",
+          "ok": true,
+          "got": 9.21,
+          "gold": 9.2148
+        },
+        {
+          "id": "share_tx",
+          "question": "What percentage of the pool is in TX?",
+          "ok": true,
+          "got": 4.44,
+          "gold": 4.4448
+        },
+        {
+          "id": "wa_rate",
+          "question": "What is the weighted average interest rate?",
+          "ok": true,
+          "got": 14.928,
+          "gold": 14.928
+        },
+        {
+          "id": "wa_rate_tech",
+          "question": "Weighted average rate for Technology loans",
+          "ok": true,
+          "got": 13.989,
+          "gold": 13.9888
+        },
+        {
+          "id": "avg_bal_ca",
+          "question": "Average loan size in CA",
+          "ok": true,
+          "got": 92384.46,
+          "gold": 92384.463
+        },
+        {
+          "id": "count_default",
+          "question": "How many loans are in default?",
+          "ok": true,
+          "got": 19.0,
+          "gold": 19.0
+        },
+        {
+          "id": "bal_default",
+          "question": "What is the balance of defaulted loans?",
+          "ok": true,
+          "got": 1689590.49,
+          "gold": 1689590.49
+        },
+        {
+          "id": "mat_6m",
+          "question": "How many loans are maturing in the next 6 months?",
+          "ok": true,
+          "got": 139.0,
+          "gold": 139.0
+        },
+        {
+          "id": "mat_12m_tx",
+          "question": "How many loans in TX are maturing within 12 months?",
+          "ok": true,
+          "got": 14.0,
+          "gold": 14.0
+        },
+        {
+          "id": "largest_loan",
+          "question": "Largest loan",
+          "ok": true,
+          "got": [
+            "L101710"
+          ],
+          "gold": [
+            "L101710"
+          ]
+        },
+        {
+          "id": "top3_loans",
+          "question": "Top 3 loans",
+          "ok": true,
+          "got": [
+            "L101710",
+            "L100839",
+            "L101289"
+          ],
+          "gold": [
+            "L101710",
+            "L100839",
+            "L101289"
+          ]
+        },
+        {
+          "id": "by_industry",
+          "question": "Balance by industry",
+          "ok": true,
+          "got": [
+            "Construction",
+            "Healthcare Services",
+            "Education",
+            "Hospitality",
+            "Wholesale Trade",
+            "Real Estate Services",
+            "Retail Trade",
+            "Professional Services",
+            "Agriculture",
+            "Transportation & Logistics",
+            "Manufacturing",
+            "Technology"
+          ],
+          "gold": [
+            "Construction",
+            "Healthcare Services",
+            "Education",
+            "Hospitality",
+            "Wholesale Trade"
+          ]
+        },
+        {
+          "id": "by_state",
+          "question": "Breakdown by state",
+          "ok": true,
+          "got": [
+            "CA",
+            "AZ",
+            "CO",
+            "MI",
+            "WA",
+            "PA",
+            "NY",
+            "IL",
+            "GA",
+            "NC",
+            "OH",
+            "NJ",
+            "TN",
+            "TX",
+            "FL"
+          ],
+          "gold": [
+            "CA",
+            "AZ",
+            "CO",
+            "MI",
+            "WA"
+          ]
+        },
+        {
+          "id": "silverline",
+          "question": "How much does Silverline Builders Holdings owe?",
+          "ok": true,
+          "got": 13966757.99,
+          "gold": 13966757.99
+        },
+        {
+          "id": "fl_30dpd",
+          "question": "How many receivables from FL-based obligors are 30+ days past due?",
+          "ok": true,
+          "got": 7.0,
+          "gold": 7.0
+        },
+        {
+          "id": "count_ny",
+          "question": "How many loans are in NY?",
+          "ok": true,
+          "got": 97.0,
+          "gold": 97.0
+        },
+        {
+          "id": "bal_ga",
+          "question": "What is the outstanding balance in GA?",
+          "ok": true,
+          "got": 8771108.68,
+          "gold": 8771108.68
+        },
+        {
+          "id": "count_edu",
+          "question": "How many Education loans are there?",
+          "ok": true,
+          "got": 148.0,
+          "gold": 148.0
+        }
+      ]
+    },
+    "heldout": {
+      "questions": 30,
+      "correct": 30,
+      "accuracy": 1.0,
+      "cases": [
+        {
+          "id": "total_balance",
+          "question": "What's the aggregate outstanding across the whole book?",
+          "ok": true,
+          "got": 148932472.13,
+          "gold": 148932472.13
+        },
+        {
+          "id": "loan_count",
+          "question": "Give me the number of receivables in the portfolio.",
+          "ok": true,
+          "got": 1604.0,
+          "gold": 1604.0
+        },
+        {
+          "id": "count_60dpd",
+          "question": "Count of receivables over 60 days late?",
+          "ok": true,
+          "got": 51.0,
+          "gold": 51.0
+        },
+        {
+          "id": "bal_30dpd",
+          "question": "How much exposure is sitting in receivables above 30 dpd?",
+          "ok": true,
+          "got": 8633843.58,
+          "gold": 8633843.58
+        },
+        {
+          "id": "delinq_rate",
+          "question": "What share of the pool by balance is delinquent?",
+          "ok": true,
+          "got": 5.8,
+          "gold": 5.7972
+        },
+        {
+          "id": "delinq_rate_tx",
+          "question": "For Texas-based obligors (TX), what percentage of balance is past due over 30 days?",
+          "ok": true,
+          "got": 4.75,
+          "gold": 4.7539
+        },
+        {
+          "id": "delinq_rate_health",
+          "question": "How delinquent is the healthcare book, as a ratio of balance?",
+          "ok": true,
+          "got": 8.4,
+          "gold": 8.3989
+        },
+        {
+          "id": "delinq_rate_60",
+          "question": "Delinquency ratio using a 60 dpd cutoff?",
+          "ok": true,
+          "got": 2.9,
+          "gold": 2.9024
+        },
+        {
+          "id": "top5_obligors",
+          "question": "Which five borrowers do we have the most money out to?",
+          "ok": true,
+          "got": [
+            "Silverline Builders Holdings",
+            "Cedar Medical Holdings",
+            "Granite Foods Co.",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ],
+          "gold": [
+            "Silverline Builders Holdings",
+            "Cedar Medical Holdings",
+            "Granite Foods Co.",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ]
+        },
+        {
+          "id": "top3_construction",
+          "question": "Name the three largest construction exposures by obligor.",
+          "ok": true,
+          "got": [
+            "Silverline Builders Holdings",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings",
+            "Liberty Hospitality LLC",
+            "Harbor Hospitality Inc.",
+            "Meridian Builders Holdings",
+            "Northstar Clinics LLC",
+            "Cedar Clinics LLC",
+            "Redwood Distributors LLC",
+            "Liberty Fabrication LLC",
+            "Atlas Freight Group",
+            "Keystone Medical Group",
+            "Oakmont Systems Group",
+            "Keystone Labs LLC",
+            "Silverline Hospitality LLC",
+            "Bluewater Foods Inc.",
+            "Summit Freight Co.",
+            "Summit Partners LLC",
+            "Pioneer Logistics Inc.",
+            "Atlas Fabrication Group",
+            "Beacon Supply Group",
+            "Atlas Freight LLC",
+            "Keystone Builders LLC"
+          ],
+          "gold": [
+            "Silverline Builders Holdings",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ]
+        },
+        {
+          "id": "exp_construction",
+          "question": "How much do construction companies owe us in total?",
+          "ok": true,
+          "got": 25340212.16,
+          "gold": 25340212.16
+        },
+        {
+          "id": "exp_hosp_ca",
+          "question": "Outstanding to hospitality obligors located in CA?",
+          "ok": true,
+          "got": 947214.14,
+          "gold": 947214.14
+        },
+        {
+          "id": "share_health",
+          "question": "Healthcare Services as a percentage of the book?",
+          "ok": true,
+          "got": 9.21,
+          "gold": 9.2148
+        },
+        {
+          "id": "share_tx",
+          "question": "How concentrated are we in TX? Give the % of the pool.",
+          "ok": true,
+          "got": 4.44,
+          "gold": 4.4448
+        },
+        {
+          "id": "wa_rate",
+          "question": "What's our WAC?",
+          "ok": true,
+          "got": 14.928,
+          "gold": 14.928
+        },
+        {
+          "id": "wa_rate_tech",
+          "question": "Balance-weighted coupon on the tech book?",
+          "ok": true,
+          "got": 13.989,
+          "gold": 13.9888
+        },
+        {
+          "id": "avg_bal_ca",
+          "question": "Mean outstanding balance for receivables based in CA?",
+          "ok": true,
+          "got": 92384.46,
+          "gold": 92384.463
+        },
+        {
+          "id": "count_default",
+          "question": "Number of defaulted receivables?",
+          "ok": true,
+          "got": 19.0,
+          "gold": 19.0
+        },
+        {
+          "id": "bal_default",
+          "question": "How much is outstanding on receivables that have defaulted?",
+          "ok": true,
+          "got": 1689590.49,
+          "gold": 1689590.49
+        },
+        {
+          "id": "mat_6m",
+          "question": "Count of receivables that mature within six months.",
+          "ok": true,
+          "got": 139.0,
+          "gold": 139.0
+        },
+        {
+          "id": "mat_12m_tx",
+          "question": "TX receivables running off over the next twelve months - how many?",
+          "ok": true,
+          "got": 14.0,
+          "gold": 14.0
+        },
+        {
+          "id": "largest_loan",
+          "question": "Which single receivable has the biggest balance?",
+          "ok": true,
+          "got": [
+            "L101710"
+          ],
+          "gold": [
+            "L101710"
+          ]
+        },
+        {
+          "id": "top3_loans",
+          "question": "Show the three biggest receivables.",
+          "ok": true,
+          "got": [
+            "L101710",
+            "L100839",
+            "L101289"
+          ],
+          "gold": [
+            "L101710",
+            "L100839",
+            "L101289"
+          ]
+        },
+        {
+          "id": "by_industry",
+          "question": "Break the book down across industries.",
+          "ok": true,
+          "got": [
+            "Construction",
+            "Healthcare Services",
+            "Education",
+            "Hospitality",
+            "Wholesale Trade",
+            "Real Estate Services",
+            "Retail Trade",
+            "Professional Services",
+            "Agriculture",
+            "Transportation & Logistics",
+            "Manufacturing",
+            "Technology"
+          ],
+          "gold": [
+            "Construction",
+            "Healthcare Services",
+            "Education",
+            "Hospitality",
+            "Wholesale Trade"
+          ]
+        },
+        {
+          "id": "by_state",
+          "question": "Which states hold the most balance? Rank them.",
+          "ok": true,
+          "got": [
+            "CA",
+            "AZ",
+            "CO",
+            "MI",
+            "WA",
+            "PA",
+            "NY",
+            "IL",
+            "GA",
+            "NC",
+            "OH",
+            "NJ",
+            "TN",
+            "TX",
+            "FL"
+          ],
+          "gold": [
+            "CA",
+            "AZ",
+            "CO",
+            "MI",
+            "WA"
+          ]
+        },
+        {
+          "id": "silverline",
+          "question": "Total exposure to Silverline Builders?",
+          "ok": true,
+          "got": 13966757.99,
+          "gold": 13966757.99
+        },
+        {
+          "id": "fl_30dpd",
+          "question": "In FL, how many accounts are at least 30 days delinquent?",
+          "ok": true,
+          "got": 7.0,
+          "gold": 7.0
+        },
+        {
+          "id": "count_ny",
+          "question": "Number of receivables we hold from NY obligors?",
+          "ok": true,
+          "got": 97.0,
+          "gold": 97.0
+        },
+        {
+          "id": "bal_ga",
+          "question": "GA exposure in dollars?",
+          "ok": true,
+          "got": 8771108.68,
+          "gold": 8771108.68
+        },
+        {
+          "id": "count_edu",
+          "question": "How many receivables are owed by education businesses?",
+          "ok": true,
+          "got": 148.0,
+          "gold": 148.0
+        }
+      ]
+    },
+    "fresh": {
+      "questions": 30,
+      "correct": 29,
+      "accuracy": 0.9666666666666667,
+      "cases": [
+        {
+          "id": "total_balance",
+          "question": "How big is the loan book right now, in dollars?",
+          "ok": false,
+          "got": "refused: I can answer questions about balances, counts, deli",
+          "gold": 148932472.13
+        },
+        {
+          "id": "loan_count",
+          "question": "Total number of active receivables?",
+          "ok": true,
+          "got": 1604.0,
+          "gold": 1604.0
+        },
+        {
+          "id": "count_60dpd",
+          "question": "How many receivables are past due by more than 60 days?",
+          "ok": true,
+          "got": 51.0,
+          "gold": 51.0
+        },
+        {
+          "id": "bal_30dpd",
+          "question": "Dollar amount of receivables more than 30 days delinquent?",
+          "ok": true,
+          "got": 8633843.58,
+          "gold": 8633843.58
+        },
+        {
+          "id": "delinq_rate",
+          "question": "Portfolio delinquency ratio?",
+          "ok": true,
+          "got": 5.8,
+          "gold": 5.7972
+        },
+        {
+          "id": "delinq_rate_tx",
+          "question": "What's the delinquency ratio for obligors in TX?",
+          "ok": true,
+          "got": 4.75,
+          "gold": 4.7539
+        },
+        {
+          "id": "delinq_rate_health",
+          "question": "Delinquency percentage among Healthcare Services obligors?",
+          "ok": true,
+          "got": 8.4,
+          "gold": 8.3989
+        },
+        {
+          "id": "delinq_rate_60",
+          "question": "What fraction of balance is more than 60 days past due, as a percent?",
+          "ok": true,
+          "got": 2.9,
+          "gold": 2.9024
+        },
+        {
+          "id": "top5_obligors",
+          "question": "List our 5 largest obligors by balance.",
+          "ok": true,
+          "got": [
+            "Silverline Builders Holdings",
+            "Cedar Medical Holdings",
+            "Granite Foods Co.",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ],
+          "gold": [
+            "Silverline Builders Holdings",
+            "Cedar Medical Holdings",
+            "Granite Foods Co.",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ]
+        },
+        {
+          "id": "top3_construction",
+          "question": "Biggest 3 obligors within the Construction industry?",
+          "ok": true,
+          "got": [
+            "Silverline Builders Holdings",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ],
+          "gold": [
+            "Silverline Builders Holdings",
+            "Pioneer Farms Co.",
+            "Pioneer Freight Holdings"
+          ]
+        },
+        {
+          "id": "exp_construction",
+          "question": "Total balance owed by Construction obligors?",
+          "ok": true,
+          "got": 25340212.16,
+          "gold": 25340212.16
+        },
+        {
+          "id": "exp_hosp_ca",
+          "question": "Hospitality exposure for obligors in CA?",
+          "ok": true,
+          "got": 947214.14,
+          "gold": 947214.14
+        },
+        {
+          "id": "share_health",
+          "question": "Percent of the pool in the Healthcare Services industry?",
+          "ok": true,
+          "got": 9.21,
+          "gold": 9.2148
+        },
+        {
+          "id": "share_tx",
+          "question": "Share of pool balance from obligors located in TX?",
+          "ok": true,
+          "got": 4.44,
+          "gold": 4.4448
+        },
+        {
+          "id": "wa_rate",
+          "question": "Average interest rate weighted by balance?",
+          "ok": true,
+          "got": 14.928,
+          "gold": 14.928
+        },
+        {
+          "id": "wa_rate_tech",
+          "question": "What is the weighted average coupon for Technology obligors?",
+          "ok": true,
+          "got": 13.989,
+          "gold": 13.9888
+        },
+        {
+          "id": "avg_bal_ca",
+          "question": "Average balance of a CA receivable?",
+          "ok": true,
+          "got": 92384.46,
+          "gold": 92384.463
+        },
+        {
+          "id": "count_default",
+          "question": "How many receivables have defaulted?",
+          "ok": true,
+          "got": 19.0,
+          "gold": 19.0
+        },
+        {
+          "id": "bal_default",
+          "question": "Total defaulted balance?",
+          "ok": true,
+          "got": 1689590.49,
+          "gold": 1689590.49
+        },
+        {
+          "id": "mat_6m",
+          "question": "Number of loans that mature within the next 6 months?",
+          "ok": true,
+          "got": 139.0,
+          "gold": 139.0
+        },
+        {
+          "id": "mat_12m_tx",
+          "question": "How many TX loans mature in the next 12 months?",
+          "ok": true,
+          "got": 14.0,
+          "gold": 14.0
+        },
+        {
+          "id": "largest_loan",
+          "question": "What is the largest receivable by balance?",
+          "ok": true,
+          "got": [
+            "L101710"
+          ],
+          "gold": [
+            "L101710"
+          ]
+        },
+        {
+          "id": "top3_loans",
+          "question": "Top three receivables by outstanding balance?",
+          "ok": true,
+          "got": [
+            "L101710",
+            "L100839",
+            "L101289"
+          ],
+          "gold": [
+            "L101710",
+            "L100839",
+            "L101289"
+          ]
+        },
+        {
+          "id": "by_industry",
+          "question": "Show balance split by industry.",
+          "ok": true,
+          "got": [
+            "Construction",
+            "Healthcare Services",
+            "Education",
+            "Hospitality",
+            "Wholesale Trade",
+            "Real Estate Services",
+            "Retail Trade",
+            "Professional Services",
+            "Agriculture",
+            "Transportation & Logistics",
+            "Manufacturing",
+            "Technology"
+          ],
+          "gold": [
+            "Construction",
+            "Healthcare Services",
+            "Education",
+            "Hospitality",
+            "Wholesale Trade"
+          ]
+        },
+        {
+          "id": "by_state",
+          "question": "Rank states by outstanding balance.",
+          "ok": true,
+          "got": [
+            "CA",
+            "AZ",
+            "CO",
+            "MI",
+            "WA",
+            "PA",
+            "NY",
+            "IL",
+            "GA",
+            "NC",
+            "OH",
+            "NJ",
+            "TN",
+            "TX",
+            "FL"
+          ],
+          "gold": [
+            "CA",
+            "AZ",
+            "CO",
+            "MI",
+            "WA"
+          ]
+        },
+        {
+          "id": "silverline",
+          "question": "Outstanding balance for Silverline Builders Holdings?",
+          "ok": true,
+          "got": 13966757.99,
+          "gold": 13966757.99
+        },
+        {
+          "id": "fl_30dpd",
+          "question": "Number of FL loans 30 or more days past due?",
+          "ok": true,
+          "got": 7.0,
+          "gold": 7.0
+        },
+        {
+          "id": "count_ny",
+          "question": "Receivable count for obligors in NY?",
+          "ok": true,
+          "got": 97.0,
+          "gold": 97.0
+        },
+        {
+          "id": "bal_ga",
+          "question": "Total balance from obligors in GA?",
+          "ok": true,
+          "got": 8771108.68,
+          "gold": 8771108.68
+        },
+        {
+          "id": "count_edu",
+          "question": "Number of Education industry receivables?",
+          "ok": true,
+          "got": 148.0,
+          "gold": 148.0
+        }
+      ]
+    }
+  },
+  "runtime": {
+    "loans": 100000,
+    "load_s": 0.13,
+    "covenant_tests_s": 0.04,
+    "borrowing_base_s": 0.47,
+    "pool_receivables": 79322
+  }
+}

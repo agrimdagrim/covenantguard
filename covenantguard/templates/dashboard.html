@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CovenantGuard</title>
+<style>
+  :root {
+    --paper: #f5f4ef; --card: #ffffff; --ink: #15191d; --muted: #646b73; --line: #e3e1d9;
+    --green: #146c4f; --green-bg: #e4f2ec; --red: #b3261e; --red-bg: #fbe9e7;
+    --amber: #9a5b00; --amber-bg: #fdf1dc; --accent: #1f3a5f; --mark: #fff0a8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 14px/1.45 ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .num { font-variant-numeric: tabular-nums; }
+  code, pre, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+  header { display: flex; align-items: center; gap: 18px; padding: 14px 28px; background: var(--ink); color: #fff; }
+  .brand { font-weight: 700; letter-spacing: .2px; font-size: 16px; }
+  .brand span { color: #8fd3b6; }
+  .fac { color: #c9ced4; font-size: 13px; }
+  header .spacer { flex: 1; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: #fff; padding: 7px 12px; }
+  header button { background: #2b3a4a; color: #fff; border-color: #3d4f62; }
+  header button:hover { background: #34475b; }
+  main { padding: 22px 28px 40px; max-width: 1360px; margin: 0 auto; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .kpi .l { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  .kpi .v { font-size: 22px; font-weight: 650; margin-top: 2px; }
+  .kpi .s { font-size: 12px; color: var(--muted); }
+  .kpi.bad .v { color: var(--red); }
+  .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .card h2 { font-size: 13px; margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--line);
+             text-transform: uppercase; letter-spacing: .6px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .card h2 small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; background: #faf9f6; }
+  td.r, th.r { text-align: right; }
+  tr.cov { cursor: pointer; }
+  tr.cov:hover { background: #faf9f5; }
+  tr.cov.sel { background: #eef3f9; box-shadow: inset 3px 0 0 var(--accent); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 650; }
+  .pill.ok { background: var(--green-bg); color: var(--green); }
+  .pill.bad { background: var(--red-bg); color: var(--red); }
+  .pill.watch { background: var(--amber-bg); color: var(--amber); }
+  .bar { position: relative; height: 6px; width: 110px; background: #eceae3; border-radius: 3px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+  .panel { padding: 14px 16px; }
+  .panel .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin: 12px 0 6px; }
+  .panel .k:first-child { margin-top: 0; }
+  blockquote { margin: 0; padding: 10px 12px; background: #faf9f5; border-left: 3px solid var(--accent); border-radius: 4px; }
+  mark { background: var(--mark); padding: 0 2px; border-radius: 2px; }
+  pre { margin: 0; padding: 10px 12px; background: #11161c; color: #d9e2ec; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+  .ids { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ids span { background: #f0efe9; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+  .calc { font-size: 13px; }
+  .row2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+  .cert td { padding: 6px 14px; font-size: 13px; }
+  .cert tr.sub td { font-weight: 650; background: #faf9f6; }
+  .cert tr.total td { font-weight: 700; border-top: 2px solid var(--ink); }
+  .ask { padding: 14px 16px; }
+  .ask form { display: flex; gap: 8px; }
+  .ask input { flex: 1; font: inherit; padding: 9px 12px; border: 1px solid #cfcdc4; border-radius: 6px; }
+  .ask button[type=submit] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .chips button { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #f4f3ee; }
+  .answer { margin-top: 12px; display: none; }
+  .answer .a { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+  .err { color: var(--red); }
+  .toast { position: fixed; right: 24px; bottom: 24px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; display: none; max-width: 420px; }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Covenant<span>Guard</span></div>
+  <div class="fac" id="fac">Loading…</div>
+  <div class="spacer"></div>
+  <a href="/api/borrowing-base/certificate.md" target="_blank"><button>Certificate (.md)</button></a>
+  <button id="alertBtn">Send alert to Slack</button>
+</header>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Covenant tests <small id="covsub"></small></h2>
+      <table>
+        <thead><tr><th>Covenant</th><th>Test</th><th class="r">Limit</th><th class="r">Actual</th><th>Headroom</th><th>Status</th></tr></thead>
+        <tbody id="covs"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Source <small>every figure traced to clause and rows</small></h2>
+      <div class="panel" id="src"><span class="foot">Select a covenant.</span></div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <h2>Borrowing base certificate <small id="bbstat"></small></h2>
+      <table class="cert"><tbody id="cert"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Ask the loan book <small>answers cite their SQL and rows</small></h2>
+      <div class="ask">
+        <form id="askf"><input id="q" placeholder="e.g. top 5 obligors" autocomplete="off"><button type="submit">Ask</button></form>
+        <div class="chips" id="chips"></div>
+        <div class="answer" id="ans"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Synthetic demo data. Extraction and Q&amp;A run offline by default; set CG_EXTRACTOR=llm / CG_QA=llm to use Claude.</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const usd = (v) => "$" + Math.round(v).toLocaleString("en-US");
+const usdM = (v) => "$" + (v / 1e6).toFixed(1) + "M";
+const fmt = (v, unit) => unit === "ratio" ? v.toFixed(2) + "x" : unit === "percent" ? v.toFixed(2) + "%" : usd(v);
+const nice = (m) => m.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+let RES = [];
+
+function status(r) {
+  if (!r.passed) return ["bad", "Breach"];
+  if (r.headroom_pct < 10) return ["watch", "Watch"];
+  return ["ok", "Pass"];
+}
+
+function highlight(text, r) {
+  const c = r.covenant;
+  const pats = {
+    ratio: /\d+(?:\.\d+)?\s*(?:to\s*1(?:\.0+)?|:\s*1(?:\.0+)?|x\b|times\b)/i,
+    percent: /(?:[a-z-]+ percent \()?\d+(?:\.\d+)?\s*(?:%\)?|percent\b)/i,
+    usd: /(?:[A-Z][a-z-]+ Million Dollars \()?\$\s?\d[\d,]*(?:\.\d+)?(?:\s*million)?\)?/i,
+  };
+  const safe = esc(text);
+  return safe.replace(pats[c.unit], (m) => `<mark>${m}</mark>`);
+}
+
+function showSource(i) {
+  document.querySelectorAll("tr.cov").forEach((tr, j) => tr.classList.toggle("sel", i === j));
+  const r = RES[i], c = r.covenant;
+  const ids = r.source.row_ids.length
+    ? `<div class="k">Loan-tape rows (${r.source.row_count.toLocaleString()}, largest first)</div><div class="ids mono">${r.source.row_ids.slice(0, 18).map((x) => `<span>${x}</span>`).join("")}</div>` : "";
+  $("src").innerHTML = `
+    <div class="k">Clause · Section ${esc(c.citation.section)}</div>
+    <blockquote>${highlight(c.citation.text, r)}</blockquote>
+    <div class="k">Calculation</div>
+    <div class="calc">${esc(r.detail)} = <b class="num">${fmt(r.actual, c.unit)}</b> vs. limit ${c.bound === "max" ? "≤" : "≥"} ${fmt(c.threshold, c.unit)}</div>
+    <div class="k">SQL</div><pre>${esc(r.source.sql)}</pre>${ids}`;
+}
+
+async function loadCovenants() {
+  RES = await (await fetch("/api/covenants")).json();
+  const order = (r) => (!r.passed ? 0 : r.headroom_pct < 10 ? 1 : 2);
+  RES.sort((a, b) => order(a) - order(b) || a.headroom_pct - b.headroom_pct);
+  $("covs").innerHTML = RES.map((r, i) => {
+    const c = r.covenant, [cls, label] = status(r);
+    const w = Math.max(3, Math.min(100, Math.abs(r.headroom_pct)));
+    const col = cls === "bad" ? "var(--red)" : cls === "watch" ? "var(--amber)" : "var(--green)";
+    return `<tr class="cov" onclick="showSource(${i})">
+      <td><b>${nice(c.metric)}</b><div class="foot" style="margin:0">§${c.citation.section} · ${c.frequency}</div></td>
+      <td>${c.bound === "max" ? "Maximum" : "Minimum"}</td>
+      <td class="r num">${fmt(c.threshold, c.unit)}</td>
+      <td class="r num"><b>${fmt(r.actual, c.unit)}</b></td>
+      <td class="num">${r.headroom_pct >= 0 ? "+" : ""}${r.headroom_pct.toFixed(1)}%<span class="bar"><i style="width:${w}%;background:${col}"></i></span></td>
+      <td><span class="pill ${cls}">${label}</span></td></tr>`;
+  }).join("");
+  const nb = RES.filter((r) => !r.passed).length, nw = RES.filter((r) => r.passed && r.headroom_pct < 10).length;
+  $("covsub").textContent = `${RES.length} extracted from the agreement · ${nb} breach · ${nw} watch`;
+  showSource(0);
+  return { nb, nw };
+}
+
+async function loadBB() {
+  const b = await (await fetch("/api/borrowing-base")).json();
+  let rows = `<tr><td>Aggregate outstanding balance (${b.pool_count.toLocaleString()} receivables)</td><td class="r num">${usd(b.pool_balance)}</td></tr>`;
+  for (const [k, v] of Object.entries(b.ineligible_by_rule)) if (v > 0)
+    rows += `<tr><td>&nbsp;&nbsp;Less: ${esc(b.rule_descriptions[k])}</td><td class="r num">(${usd(v)})</td></tr>`;
+  rows += `<tr class="sub"><td>Eligible before concentration limits</td><td class="r num">${usd(b.eligible_before_limits)}</td></tr>`;
+  for (const e of b.excess_by_limit)
+    rows += `<tr><td>&nbsp;&nbsp;Less: excess over ${e.kind} limit (${esc(e.name)})</td><td class="r num">(${usd(e.excess)})</td></tr>`;
+  rows += `<tr class="sub"><td>Eligible pool × ${(b.advance_rate * 100).toFixed(0)}% advance rate</td><td class="r num">${usd(b.eligible_pool)}</td></tr>
+    <tr class="total"><td>Borrowing base</td><td class="r num">${usd(b.borrowing_base)}</td></tr>
+    <tr><td>Advances outstanding</td><td class="r num">${usd(b.advances_outstanding)}</td></tr>
+    <tr class="sub"><td>Availability</td><td class="r num">${usd(b.availability)}</td></tr>`;
+  $("cert").innerHTML = rows;
+  $("bbstat").innerHTML = b.in_compliance ? `<span class="pill ok">In compliance</span>` : `<span class="pill bad">Deficiency</span>`;
+  return b;
+}
+
+async function ask(q) {
+  $("q").value = q;
+  const box = $("ans");
+  box.style.display = "block";
+  box.innerHTML = `<span class="foot">Thinking…</span>`;
+  const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+  const d = await r.json();
+  if (!r.ok) { box.innerHTML = `<div class="err">${esc(d.detail)}</div>`; return; }
+  const ids = d.row_ids.length ? `<div class="panel" style="padding:10px 0 0"><div class="k">Rows (${d.row_count.toLocaleString()})</div><div class="ids mono">${d.row_ids.slice(0, 12).map((x) => `<span>${x}</span>`).join("")}</div></div>` : "";
+  box.innerHTML = `<div class="a">${esc(d.answer)}</div><pre>${esc(d.sql)}</pre>${ids}`;
+}
+
+async function init() {
+  const f = await (await fetch("/api/facility")).json();
+  $("fac").textContent = `${f.name} · as of ${f.as_of}`;
+  const [{ nb, nw }, b] = await Promise.all([loadCovenants(), loadBB()]);
+  $("kpis").innerHTML = [
+    ["Pool balance", usdM(b.pool_balance), `${b.pool_count.toLocaleString()} receivables`],
+    ["Eligible pool", usdM(b.eligible_pool), `${usdM(b.ineligible_total + b.excess_total)} excluded`],
+    ["Borrowing base", usdM(b.borrowing_base), `${(b.advance_rate * 100).toFixed(0)}% advance rate`],
+    ["Availability", usdM(b.availability), `${usdM(b.advances_outstanding)} drawn`, b.availability < 0],
+    ["Covenants", `${nb} breach`, `${nw} on watch`, nb > 0],
+  ].map(([l, v, s, bad]) => `<div class="kpi ${bad ? "bad" : ""}"><div class="l">${l}</div><div class="v num">${v}</div><div class="s">${s}</div></div>`).join("");
+  const ex = ["Top 5 obligors", "Delinquency rate in TX", "Exposure to Construction", "Balance by industry", "Loans maturing in the next 6 months", "How many loans are more than 60 days past due?"];
+  $("chips").innerHTML = ex.map((q) => `<button type="button">${q}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach((b) => (b.onclick = () => ask(b.textContent)));
+}
+
+$("askf").onsubmit = (e) => { e.preventDefault(); if ($("q").value.trim()) ask($("q").value.trim()); };
+$("alertBtn").onclick = async () => {
+  const d = await (await fetch("/api/alerts/covenants", { method: "POST" })).json();
+  const t = $("toast");
+  t.textContent = d.sent ? "Alert posted to Slack." : `Dry run: ${d.blocks.length} Slack blocks built (set SLACK_WEBHOOK_URL to post).`;
+  t.style.display = "block";
+  setTimeout(() => (t.style.display = "none"), 3500);
+};
+init();
+</script>
+</body>
+</html>
